@@ -23,20 +23,28 @@
 <table>
   <tr>
     <td align="center" width="50%">
-      <strong>🌙 原皮 · 夜间（月光暗房 × 荧光苔绿）</strong><br/><br/>
-      <img src="docs/images/preview-night.jpg" alt="原皮夜间效果预览" />
+      <strong>🌙 原皮 · 夜间（月光暗房 × 悬浮控制台）</strong><br/><br/>
+      <img src="docs/images/preview-night.jpg" alt="原皮夜间与悬浮房间控制台效果预览" />
     </td>
     <td align="center" width="50%">
       <strong>🌸 别枝 · 日常（春庭和伞 × 护眼黄白）</strong><br/><br/>
-      <img src="docs/images/preview-betsushi.jpg" alt="别枝日常效果预览" />
+      <img src="docs/images/preview-betsushi.jpg" alt="别枝日常与稀有彩蛋气泡效果预览" />
     </td>
   </tr>
 </table>
 
-<div align="center">
-  <strong>🎛️ 左侧边栏原生「稀音 · 主题控制台」（MCP App 一等公民入口，与主窗口实时双向同步）</strong><br/><br/>
-  <img src="docs/images/preview-studio.jpg" alt="稀音主题控制台界面预览" width="90%" />
-</div>
+<table>
+  <tr>
+    <td align="center" valign="top" width="29%">
+      <strong>🧩 悬浮房间控制台（左下角胶囊展开）</strong><br/><br/>
+      <img src="docs/images/preview-popover.jpg" alt="稀音房间悬浮控制台细节预览" />
+    </td>
+    <td align="center" valign="top" width="71%">
+      <strong>🎛️ 左侧边栏原生「稀音 · 主题控制台」（MCP App）</strong><br/><br/>
+      <img src="docs/images/preview-studio.jpg" alt="稀音主题控制台界面预览" />
+    </td>
+  </tr>
+</table>
 
 ---
 
