@@ -114,24 +114,54 @@
       '小车记下要点了，正在顺着线索往下看……',
       '嗯，这处细节我再多核对一眼……',
       '快门还没按下，正在整理更好的改法。',
+      '慢一点……慢一点才不会对焦跑偏。',
+      '反光板架好了，再微调一下光圈看看……',
+      '这一段线头有点多，摄影车正帮着举灯。',
+      '……我数三下，思路大概就能显影出来了。',
+      '等底片在显影液里多泡一会儿……急不得。',
+      '小车的天线竖起来了，看来前面快要跑通了。',
+      '别急，博士……树懒的步子虽然慢，但不会踩空。',
+      '刚才那一页有点糊，正在换长焦镜头重新对焦。',
     ],
     done: [
-      '这一步搞定啦。……主人过目看看合不合适？',
+      '这一步搞定啦。……博士过目看看合不合适？',
       '咔嚓，成片冲印好了！细节都留在上面了。',
       '……写完了哦。要不要趁热茶还没凉一起验一下？',
       '调焦结束……如果还有哪里看着别扭，随时告诉我。',
+      '交卷啦。……这次应该没有过曝，也没漏掉边角。',
+      '小车把底片送到桌边了……博士慢点看也没关系。',
+      '……顺利收工。还要继续微调的话，快门随时准备着。',
+      '刚才那处报错……已经连同杂光一起裁掉了。',
+      '成片检查完毕……暗部和高光都还算听话。',
+      '热水壶响到一半，正好把这段收尾写完。',
+      '……嗯，稳稳当当落袋了。今天也记一笔好成绩。',
+      '相机挂回脖子上啦……接下来听博士指挥。',
     ],
     idle: [
       '……工作辛苦了。偶尔也眨眨眼、看看窗外吧。',
-      '镜头盖没忘摘……只是在等主人下一次敲键盘。',
+      '镜头盖没忘摘……只是在等博士下一次敲键盘。',
       '风轻轻吹过来的时候，思路也会变顺呢。',
       '小车电量充足，随时可以继续拍照记录。',
+      '这阵风很舒服……要是不想动，就发会儿呆吧。',
+      '茶凉掉前，要不要先歇一会手腕？',
+      '小车刚才拍到一张博士认真看屏幕的侧影……没开闪光灯哦。',
+      '晴空、窗台、还有还没写完的那半行……都挺好。',
     ],
   };
 
+  // 极低概率（~2.5%）触发的稀有暗房彩蛋悄悄话
+  const WHISPER_EASTER_EGGS = [
+    '【稀有暗房彩蛋】……嘘，刚才小车在显影盘里拍到了一个没写完就自己跑通的 Bug。……大概是萨尔贡的奇迹吧。',
+    '【极低概率抓拍】博士其实……没发现吧？我的语速，已经比刚来罗德岛那天快了百分之零点五呢。',
+    '【特写快门】……咔嚓。哎呀，忘了关掉静音快门——不过难得拍到博士笑起来的样子，这张底片我私藏啦。',
+    '【小车暗号】……嘀嘟。刚刚三台摄影车偷偷开了个短会，一致同意给今天的博士贴一枚小红花。',
+    '【秘密废片盒】……博士，其实我相册最里层，藏着好多张你低头忙着敲字时被风吹乱头发的照片……一张也没舍得删。',
+    '【树懒特权】如果眼睛酸了……可以把椅背靠过来一点休息。只要别真的把我抱去跑圈就行，博士。',
+  ];
+
   const LINES = {
     default: [
-      '……啊，主人。夜深了，刚才在暗房调焦距。',
+      '……啊，博士。夜深了，刚才在暗房调焦距。',
       '小车已经把刚才的画面拍下来了……慢慢看就好。',
       '跑起来……是不可能的。走两步，歇一下吧。',
       '咔嚓。……嗯，夜间长曝光的光线，刚刚好。',
@@ -139,11 +169,11 @@
       '困的话……可以趴在滑板上打个盹。',
     ],
     defaultDay: [
-      '……早安，主人。晴天的窗台很亮，连小车的镜头都反着光。',
+      '……早安，博士。晴天的窗台很亮，连小车的镜头都反着光。',
       '风铃响了……今天也要在暖呼呼的日光下慢慢工作吗？',
       '铃兰花盛开了呢，记得偶尔把视线从屏幕挪开歇一会。',
       '咔嚓。……嗯，晴空下的曝光刚刚好，拍下这一刻了。',
-      '相机背带整理好了……主人有什么想记录的瞬间随时叫我。',
+      '相机背带整理好了……博士有什么想记录的瞬间随时叫我。',
       '在柔光黄白界面里写字……眼睛应该没那么累吧。',
     ],
     betsushi: [
@@ -151,7 +181,7 @@
       '这把伞……能挡住阳光，也能遮住一点不想动的心情。',
       '枯荣有时，愿好景长存……摄影车也是这么想的。',
       '落叶飘下来的时候……快门不用按太快。',
-      '茶还温着……主人要一起坐会儿吗？',
+      '茶还温着……博士要一起坐会儿吗？',
       '在黄白色的纸页间工作……眼睛应该会舒服些吧。',
     ],
   };
@@ -1414,6 +1444,13 @@
         align-items: flex-start;
         gap: 6px;
       }
+      .ag-scene-head-whisper.easter-egg {
+        border-color: rgba(235, 184, 72, 0.72);
+        box-shadow: 0 10px 28px rgba(235, 184, 72, 0.24), 0 0 0 1px rgba(235, 184, 72, 0.28) inset;
+      }
+      .ag-scene-head-whisper.easter-egg .ag-scene-head-whisper-spark {
+        color: #EBB848;
+      }
       .ag-scene-head-whisper.visible {
         opacity: 1;
         transform: translateY(0) scale(1);
@@ -1900,13 +1937,38 @@
     renderShots();
   }
 
-  let whisperIdx = 0;
-  function showHeadWhisper(kind = 'done', customText = '', force = false) {
+  let lastWhisperText = '';
+  let lastEasterText = '';
+  function pickWhisperLine(pool, lastPicked) {
+    if (!pool || !pool.length) return '';
+    if (pool.length === 1) return pool[0];
+    let candidate = pool[Math.floor(Math.random() * pool.length)];
+    for (let i = 0; i < 4 && candidate === lastPicked; i++) {
+      candidate = pool[Math.floor(Math.random() * pool.length)];
+    }
+    return candidate;
+  }
+
+  function showHeadWhisper(kind = 'done', customText = '', force = false, forceEaster = false) {
     if ((!prefs.showWhispers && !force) || isOverlayView) return;
-    const pool = WHISPER_LINES[kind] || WHISPER_LINES.done;
-    const text = customText || pool[whisperIdx % pool.length];
-    whisperIdx += 1;
+    let isEaster = Boolean(forceEaster);
+    let text = customText;
+    if (!text) {
+      // 极低概率（2.5%）触发稀音暗房稀有彩蛋悄悄话
+      if (isEaster || Math.random() < 0.025) {
+        isEaster = true;
+        text = pickWhisperLine(WHISPER_EASTER_EGGS, lastEasterText);
+        lastEasterText = text;
+      } else {
+        const pool = WHISPER_LINES[kind] || WHISPER_LINES.done;
+        text = pickWhisperLine(pool, lastWhisperText);
+        lastWhisperText = text;
+      }
+    }
     lastWhisperAt = performance.now();
+    headWhisperEl.classList.toggle('easter-egg', isEaster);
+    const sparkEl = headWhisperEl.querySelector('.ag-scene-head-whisper-spark');
+    if (sparkEl) sparkEl.textContent = isEaster ? '★' : '✦';
     headWhisperTextEl.textContent = text;
     headWhisperEl.style.display = 'flex';
     updateHeadWhisperPos();
@@ -1917,7 +1979,7 @@
       setTimeout(() => {
         if (!headWhisperEl.classList.contains('visible')) headWhisperEl.style.display = 'none';
       }, 320);
-    }, 5200);
+    }, isEaster ? 6800 : 5200);
   }
   headWhisperEl.addEventListener('click', () => {
     clearTimeout(whisperTimer);
@@ -3272,21 +3334,23 @@
         dirty = true;
       }
     }
+    const now = performance.now();
     if (hasStopBtn !== isThinking) {
-      const now = performance.now();
       if (isThinking && !hasStopBtn) {
         starBurstStart = now;
-        if (prefs.showWhispers && now - lastWhisperAt > 18000) {
+        if (prefs.showWhispers && now - lastWhisperAt > 10000) {
           showHeadWhisper('done');
         }
       } else if (!isThinking && hasStopBtn) {
-        if (prefs.showWhispers && now - lastWhisperAt > 24000 && Math.random() < 0.5) {
+        if (prefs.showWhispers && now - lastWhisperAt > 16000 && Math.random() < 0.78) {
           showHeadWhisper('thinking');
         }
       }
       isThinking = hasStopBtn;
       const cfg = SKIN_CONFIG[prefs.skin] || SKIN_CONFIG.betsushi;
       hudTextEl.textContent = isThinking ? `${cfg.hudText} · REC` : cfg.hudText;
+    } else if (isThinking && prefs.showWhispers && now - lastWhisperAt > 36000) {
+      showHeadWhisper('thinking');
     }
     if (hasSettingsOverlay !== isOverlayView) {
       isOverlayView = hasSettingsOverlay;
@@ -3355,8 +3419,8 @@
         syncUi();
       }
     },
-    showWhisper(text) {
-      showHeadWhisper('done', text || '', true);
+    showWhisper(text, forceEaster = false) {
+      showHeadWhisper('done', text || '', true, Boolean(forceEaster));
     },
     getPrefs() {
       return { ...prefs };
