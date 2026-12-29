@@ -1,0 +1,12 @@
+{
+  "name": "arknights-scene-theme",
+  "version": "1.2.0",
+  "type": "module",
+  "private": true,
+  "description": "明日方舟「稀音 (Scene)」主题美化与左栏原生控制台 MCP App",
+  "dependencies": {
+    "@modelcontextprotocol/ext-apps": "^2.0.4",
+    "@modelcontextprotocol/sdk": "^1.32.2",
+    "zod": "^4.6.7"
+  }
+}

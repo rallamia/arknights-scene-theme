@@ -1,0 +1,8 @@
+node_modules/
+state/
+dist/
+.scene-room.pid
+*.zip
+*.log
+.DS_Store
+Thumbs.db

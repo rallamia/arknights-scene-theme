@@ -1,0 +1,62 @@
+{
+  "id": "scene-betsushi-dark",
+  "label": "稀音 · 别枝",
+  "mode": "dark",
+  "seeds": {
+    "background": "#1C191A",
+    "foreground": "#ECE6DF",
+    "primary": "#D8735E",
+    "primaryForeground": "#1C1616",
+    "codeForeground": "#E5BE67",
+    "sidebar": "#161314",
+    "card": "#252122",
+    "homeGlow": "#D8735E24",
+    "border": "#A5BA5226",
+    "cardBorder": "#ECE6DF1A",
+    "link": "#A5BA52",
+    "success": "#96B356",
+    "warning": "#E5BE67",
+    "error": "#E07268",
+    "sidebarStrong": "#121011",
+    "cardStrong": "#2C2728",
+    "borderStrong": "#A5BA5242",
+    "cardBorderStrong": "#ECE6DF2E"
+  },
+  "syntax": {
+    "comment": "#8A8182",
+    "punctuation": "#9E9394",
+    "property": "#CBBFB8",
+    "deleted": "#E07268",
+    "inserted": "#96B356",
+    "tag": "#D8735E",
+    "constant": "#E5BE67",
+    "number": "#E09B6B",
+    "string": "#B8C778",
+    "attrName": "#DF9A82",
+    "builtin": "#A5BA52",
+    "operator": "#ADA1A2",
+    "variable": "#ECE6DF",
+    "attrValue": "#B8C778",
+    "keyword": "#D8735E",
+    "function": "#A5BA52",
+    "className": "#E5BE67",
+    "regex": "#D4889E"
+  },
+  "wallpapers": {
+    "home": {
+      "src": "assets/home-betsushi-dark.jpg",
+      "rendering": "auto",
+      "opacity": 0.95
+    },
+    "chat": {
+      "src": "assets/chat-betsushi-dark.jpg",
+      "rendering": "auto",
+      "opacity": 0.88
+    },
+    "chatColumn": {
+      "src": "assets/chat-column-dark.svg",
+      "rendering": "auto",
+      "opacity": 0.45
+    }
+  }
+}

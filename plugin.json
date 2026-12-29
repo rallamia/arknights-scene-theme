@@ -1,0 +1,12 @@
+{
+  "name": "arknights-scene-theme",
+  "displayName": "明日方舟 · 稀音 (Scene)",
+  "version": "1.2.0",
+  "logo": "assets/scene-wink-avatar.jpg",
+  "description": "明日方舟「稀音 (Scene)」主题美化插件——包含原皮夜/原皮日/别枝日三套模式、Live2D 眼神跟随与眨眼、思考光环与悄悄话、输入框 Q 版小人小车、全套双色手绘图标及左侧栏原生主题控制台。",
+  "suggestedPrompts": [
+    "打开稀音 · 主题控制台，切换原皮夜间与别枝日常模式",
+    "让输入框上面的稀音小人拍照并冒一句悄悄话",
+    "帮我调整稀音房间的背景浓度和双色图标开关"
+  ]
+}

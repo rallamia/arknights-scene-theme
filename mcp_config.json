@@ -1,0 +1,10 @@
+{
+  "mcpServers": {
+    "console": {
+      "command": "node",
+      "args": [
+        "${PLUGIN_ROOT}/mcp-scene-studio.mjs"
+      ]
+    }
+  }
+}

@@ -1,0 +1,10 @@
+{
+  "command": "node",
+  "args": [
+    "../../scene-room.mjs",
+    "--watch"
+  ],
+  "restart_policy": "always",
+  "display_name": "稀音 · Scene 房间守护",
+  "description": "自动将稀音（Scene）双模式房间、视线跟随与输入框 Q 版小人小车挂载到 Antigravity 窗口，随插件启用/禁用自动启停。"
+}
