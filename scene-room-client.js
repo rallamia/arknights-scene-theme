@@ -790,6 +790,8 @@
     const themeOverrideCss = isLight
       ? `
         html,
+        html:not(#_):not(#_):not(#_),
+        html:not(#_):not(#_):not(#_) > body,
         html[data-ag-cs-style][data-ag-cs-palette],
         html[data-ag-cs-style][data-ag-cs-palette]:not([data-ag-cs-theme="light"]),
         html[data-ag-prism-native-skin="1"],
@@ -798,7 +800,11 @@
           --background: #F7F1E1 !important;
           --color-background: #F7F1E1 !important;
           --content: #F7F1E1 !important;
+          --body-background: #F7F1E1 !important;
+          --_cv: #F7F1E1 !important;
+          --_cw: #EFE7D4 !important;
           --shell: #EFE7D4 !important;
+          --shell-canvas: #EFE7D4 !important;
           --sidebar: #EFE7D4 !important;
           --sidebar-foreground: #353028 !important;
           --sidebar-secondary: rgba(53, 48, 40, 0.08) !important;
@@ -807,6 +813,8 @@
           --ag-cs-sidebar: #EFE7D4 !important;
           --vscode-sideBar-background: #EFE7D4 !important;
           --vscode-titleBar-activeBackground: #EFE7D4 !important;
+          --vscode-editor-background: #FBF6E8 !important;
+          --vscode-panel-background: #F7F1E1 !important;
           --ag-prism-winbar-bg: #EFE7D4 !important;
           --ag-prism-winbar-fg: #353028 !important;
           --card: #FCF8EC !important;
@@ -828,6 +836,12 @@
           --ag-cs-bubble: rgba(53, 48, 40, 0.05) !important;
           --_cg: rgba(252, 248, 236, 0.96) !important;
           --_sh: linear-gradient(176deg, rgba(255, 255, 255, 0.72), rgba(247, 241, 225, 0.85)) !important;
+          --_tb: rgba(53, 48, 40, 0.04) !important;
+          --_td: rgba(53, 48, 40, 0.10) !important;
+          --_pd: rgba(53, 48, 40, 0.13) !important;
+          --_tw: rgba(92, 123, 34, 0.07) !important;
+          --_bs: inset 0 1px 0 rgba(255, 255, 255, 0.72) !important;
+          --_cx: 0 1px 3px rgba(74, 62, 42, 0.08), 0 10px 26px -6px rgba(74, 62, 42, 0.12) !important;
           --ag-cs-tonal-0: #F7F1E1 !important;
           --ag-cs-tonal-1: #EFE7D4 !important;
           --ag-cs-tonal-2: #FCF8EC !important;
@@ -839,6 +853,8 @@
           --ag-prism-va-prism-fill: linear-gradient(180deg, #FCF8EC 0%, #F4EDDA 100%) !important;
           --ag-prism-border-default: rgba(74, 67, 56, 0.16) !important;
           --ag-prism-border-strong: rgba(74, 67, 56, 0.28) !important;
+          --ag-cs-border-1: rgba(74, 67, 56, 0.14) !important;
+          --ag-cs-border-2: rgba(74, 67, 56, 0.22) !important;
           --ag-prism-shadow-surface: 0 10px 26px rgba(74, 62, 42, 0.14) !important;
           --onyx-frame: #EFE7D4 !important;
           --onyx-well: #FCF8EC !important;
@@ -851,6 +867,7 @@
           --secondary: #EAE1CC !important;
           --color-secondary: #EAE1CC !important;
           --secondary-foreground: #4A4338 !important;
+          --color-secondary-foreground: #4A4338 !important;
           --muted: rgba(53, 48, 40, 0.05) !important;
           --color-muted: #EFE7D4 !important;
           --muted-foreground: #6E6557 !important;
@@ -877,8 +894,52 @@
           --color-code: #8C631E !important;
           --editor-code-block-background: #EFE8D4 !important;
           --vscode-editorGutter-background: #F4EDDA !important;
+          --syntax-default-fg: #353028 !important;
+          --syntax-comment: #7A7264 !important;
+          --syntax-punctuation: #6E6557 !important;
+          --syntax-property: #9E3B33 !important;
+          --syntax-deleted: #B83B32 !important;
+          --syntax-inserted: #4C6B18 !important;
+          --syntax-tag: #9E3B33 !important;
+          --syntax-constant: #A0522D !important;
+          --syntax-number: #7A4B94 !important;
+          --syntax-string: #4C6B18 !important;
+          --syntax-attr-name: #5C7B22 !important;
+          --syntax-builtin: #3A6B62 !important;
+          --syntax-operator: #7D5C2B !important;
+          --syntax-variable: #A46218 !important;
+          --syntax-attr-value: #24637D !important;
+          --syntax-keyword: #24637D !important;
+          --syntax-function: #9E3B56 !important;
+          --syntax-class-name: #9E3B56 !important;
+          --syntax-regex: #A46218 !important;
         }
-        body { background-color: #F7F1E1 !important; color: #353028 !important; }
+        html:not(#_):not(#_):not(#_) > body { background-color: #F7F1E1 !important; color: #353028 !important; }
+        html:not(#_):not(#_):not(#_) :is(.md-code-surface, pre:not([data-ag-cs-rich-pre="1"]), pre > div:is(.border, .bg-muted), pre[class*="language-"]) {
+          background: #EFE7D4 !important;
+          background-color: #EFE7D4 !important;
+          border-color: rgba(74, 67, 56, 0.16) !important;
+          box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.55), 0 2px 6px rgba(74, 62, 42, 0.06) !important;
+          color: #353028 !important;
+          text-shadow: none !important;
+        }
+        html:not(#_):not(#_):not(#_) :is(.md-code-surface > div.border-b:first-child, pre > div > [data-ag-cs-code-sticky="1"], pre > div > div.border-b:first-child) {
+          background: #E6DEC8 !important;
+          background-color: #E6DEC8 !important;
+          border-bottom-color: rgba(74, 67, 56, 0.14) !important;
+          color: #4A4338 !important;
+        }
+        html:not(#_):not(#_):not(#_) :is(.code-block, .code-block .line-content, pre code, pre[class*="language-"], code[class*="language-"]) {
+          background: transparent !important;
+          text-shadow: none !important;
+          color: var(--syntax-default-fg, #353028) !important;
+        }
+        html:not(#_):not(#_):not(#_) :is([data-testid="planner-response-text"], [data-testid="agent-response"], [data-testid="artifact-view"], .prose, .markdown-body) :not(pre) > code {
+          background: rgba(53, 48, 40, 0.08) !important;
+          box-shadow: inset 0 0 0 1px rgba(74, 67, 56, 0.12) !important;
+          color: #7D5516 !important;
+          text-shadow: none !important;
+        }
         html[data-ag-cs-style] [data-ag-cs-overview-shell="1"],
         html[data-ag-cs-style] [data-ag-cs-overview-shell="1"][data-ag-overview-running="1"],
         html[data-ag-cs-style][data-ag-cs-theme="light"]:not([data-ag-cs-palette="host"]) :not([data-ag-ext-plugin="1"])[data-ag-cs-overview-shell="1"],
@@ -944,6 +1005,8 @@
       : `
         /* 原皮 · 夜间模式：温和战地深橄榄炭黑（#171B19） + 荧光柠檬绿点缀（覆盖 Prism 浅色预设干扰） */
         html,
+        html:not(#_):not(#_):not(#_),
+        html:not(#_):not(#_):not(#_) > body,
         html[data-ag-cs-style][data-ag-cs-palette],
         html[data-ag-cs-style][data-ag-cs-palette][data-ag-cs-theme="light"],
         html[data-ag-cs-style]:is([data-ag-cs-palette="obsidian"], [data-ag-cs-palette="warm"]):not([data-ag-cs-light-preset="alabaster"])[data-ag-cs-theme="light"],
@@ -954,12 +1017,20 @@
           --background: #171B19 !important;
           --color-background: #171B19 !important;
           --content: #171B19 !important;
+          --body-background: #171B19 !important;
+          --_cv: #171B19 !important;
+          --_cw: #1B211E !important;
           --shell: #121513 !important;
+          --shell-canvas: #121513 !important;
           --sidebar: #121513 !important;
           --sidebar-foreground: #E5E8E2 !important;
           --ag-cs-sidebar: #121513 !important;
           --vscode-sideBar-background: #121513 !important;
           --vscode-titleBar-activeBackground: #121513 !important;
+          --vscode-editor-background: #181D1A !important;
+          --vscode-editorGutter-background: #151A17 !important;
+          --vscode-panel-background: #171B19 !important;
+          --editor-code-block-background: #1B211E !important;
           --ag-prism-winbar-bg: #121513 !important;
           --ag-prism-winbar-fg: #D7DCD3 !important;
           --card: #202522 !important;
@@ -983,7 +1054,19 @@
           --_fl: none !important;
           --_k0: rgba(28, 33, 30, 0.94) !important;
           --_kb: rgba(155, 196, 77, 0.18) !important;
+          --_tb: rgba(255, 255, 255, 0.038) !important;
+          --_td: rgba(255, 255, 255, 0.095) !important;
+          --_pd: rgba(229, 232, 226, 0.12) !important;
+          --_tw: rgba(155, 196, 77, 0.08) !important;
+          --_bs: inset 0 1px 0 rgba(255, 255, 255, 0.06) !important;
+          --_cx: 0 1px 2px rgba(0, 0, 0, 0.45), 0 10px 28px -6px rgba(0, 0, 0, 0.55) !important;
           --_sp: 0 12px 28px rgba(0, 0, 0, 0.45) !important;
+          --_s8: rgba(229, 232, 226, 0.18) !important;
+          --_s9: rgba(229, 232, 226, 0.32) !important;
+          --ag-cs-border-1: rgba(155, 196, 77, 0.16) !important;
+          --ag-cs-border-2: rgba(155, 196, 77, 0.24) !important;
+          --ag-prism-border-default: rgba(155, 196, 77, 0.18) !important;
+          --ag-prism-border-strong: rgba(155, 196, 77, 0.30) !important;
           --ag-cs-tonal-0: #171B19 !important;
           --ag-cs-tonal-1: #1C211E !important;
           --ag-cs-tonal-2: #222824 !important;
@@ -994,6 +1077,9 @@
           --onyx-raised: #222824 !important;
           --onyx-key: #2C352E !important;
           --_k2: #2C352E !important;
+          --ag-cs-dlg-bg: #171B19 !important;
+          --ag-cs-dlg-nav-bg: #121513 !important;
+          --ag-cs-dlg-nav-hov: rgba(155, 196, 77, 0.10) !important;
           --ag-cs-dlg-nav-act: rgba(155, 196, 77, 0.20) !important;
           --ag-ns-nav-bg: rgba(155, 196, 77, 0.20) !important;
           --ag-ns-nav-fg: #F2F6EE !important;
@@ -1013,6 +1099,9 @@
           --muted-foreground: #9AA398 !important;
           --color-muted-foreground: #9AA398 !important;
           --ag-prism-text-muted: #9AA398 !important;
+          --ag-prism-text-placeholder: #737E72 !important;
+          --placeholder: #737E72 !important;
+          --color-placeholder: #737E72 !important;
           --border: rgba(155, 196, 77, 0.16) !important;
           --color-border: rgba(155, 196, 77, 0.16) !important;
           --card-border: rgba(229, 232, 226, 0.11) !important;
@@ -1027,8 +1116,56 @@
           --link: #94B8B0 !important;
           --code-foreground: #E5C07B !important;
           --color-code: #E5C07B !important;
+          --syntax-default-fg: #E5E8E2 !important;
+          --syntax-comment: #7D897D !important;
+          --syntax-punctuation: #B2BDB0 !important;
+          --syntax-property: #E07D6B !important;
+          --syntax-deleted: #E07268 !important;
+          --syntax-inserted: #9BC44D !important;
+          --syntax-tag: #E07D6B !important;
+          --syntax-constant: #D8A064 !important;
+          --syntax-number: #C5A3F2 !important;
+          --syntax-string: #A8CF67 !important;
+          --syntax-attr-name: #B8DA78 !important;
+          --syntax-builtin: #94B8B0 !important;
+          --syntax-operator: #D6CC9E !important;
+          --syntax-variable: #E5C07B !important;
+          --syntax-attr-value: #89B4E8 !important;
+          --syntax-keyword: #89B4E8 !important;
+          --syntax-function: #E5C07B !important;
+          --syntax-class-name: #E5C07B !important;
+          --syntax-regex: #D8A064 !important;
         }
-        body { background-color: #171B19 !important; color: #E5E8E2 !important; }
+        html:not(#_):not(#_):not(#_) > body { background-color: #171B19 !important; color: #E5E8E2 !important; }
+        html:not(#_):not(#_):not(#_) :is(.md-code-surface, pre:not([data-ag-cs-rich-pre="1"]), pre > div:is(.border, .bg-muted), pre[class*="language-"]) {
+          background: #1B211E !important;
+          background-color: #1B211E !important;
+          border-color: rgba(155, 196, 77, 0.20) !important;
+          box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.04), 0 4px 12px rgba(0, 0, 0, 0.26) !important;
+          color: #E5E8E2 !important;
+          text-shadow: none !important;
+        }
+        html:not(#_):not(#_):not(#_) :is(.md-code-surface > div.border-b:first-child, pre > div > [data-ag-cs-code-sticky="1"], pre > div > div.border-b:first-child) {
+          background: #232A26 !important;
+          background-color: #232A26 !important;
+          border-bottom-color: rgba(155, 196, 77, 0.16) !important;
+          color: #B8C2B5 !important;
+        }
+        html:not(#_):not(#_):not(#_) :is(.code-block, .code-block .line-content, pre code, pre[class*="language-"], code[class*="language-"]) {
+          background: transparent !important;
+          text-shadow: none !important;
+          color: var(--syntax-default-fg, #E5E8E2) !important;
+        }
+        html:not(#_):not(#_):not(#_) :is([data-testid="planner-response-text"], [data-testid="agent-response"], [data-testid="artifact-view"], .prose, .markdown-body) :not(pre) > code {
+          background: rgba(155, 196, 77, 0.11) !important;
+          box-shadow: inset 0 0 0 1px rgba(155, 196, 77, 0.18) !important;
+          color: #E5C07B !important;
+          text-shadow: none !important;
+        }
+        html:not(#_):not(#_):not(#_) :is([data-testid="planner-response-text"], [data-testid="agent-response"], [data-testid="artifact-view"], .prose, .markdown-body) blockquote {
+          background-image: linear-gradient(90deg, rgba(155, 196, 77, 0.09) 0%, rgba(255, 255, 255, 0.03) 76%, transparent 98%) !important;
+          color: #D2DACF !important;
+        }
         html[data-ag-cs-style] [data-ag-cs-overview-shell="1"],
         html[data-ag-cs-style] [data-ag-cs-overview-shell="1"][data-ag-overview-running="1"],
         html[data-ag-cs-style][data-ag-cs-theme="light"]:not([data-ag-cs-palette="host"]) :not([data-ag-ext-plugin="1"])[data-ag-cs-overview-shell="1"],
