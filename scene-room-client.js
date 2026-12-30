@@ -1819,6 +1819,152 @@
     } else {
       styleEl.textContent = cssText;
     }
+    syncPulseBarShadowTheme();
+  }
+
+  // 同步第三方脉冲/上下文水瓶悬浮卡 Shadow DOM 内的深浅主题色，避免夜间模式下白底浅字
+  function syncPulseBarShadowTheme() {
+    const host = document.getElementById('ag-prism-pulse-bar');
+    const sr = host?.shadowRoot;
+    if (!sr) return;
+    const cfg = SKIN_CONFIG[prefs.skin] || SKIN_CONFIG.betsushi;
+    const isLight = cfg.mode === 'light';
+    const css = isLight
+      ? `
+        :host(:not(#_)), :host([data-pv-light="1"]:not(#_)) {
+          --scm: light !important;
+          --pg: #F7F1E1 !important;
+          --bg: #FCF8EC !important;
+          --cd: #FCF8EC !important;
+          --ce: #F4EDDA !important;
+          --c: linear-gradient(160deg, rgba(252, 248, 236, 0.98), rgba(244, 237, 218, 0.98)) !important;
+          --b: rgba(74, 67, 56, 0.16) !important;
+          --sp: rgba(255, 255, 255, 0.72) !important;
+          --s: 0 14px 36px rgba(74, 62, 42, 0.16) !important;
+          --sh: rgba(74, 62, 42, 0.10) !important;
+          --f: #353028 !important;
+          --t: rgba(53, 48, 40, 0.08) !important;
+          --d: rgba(74, 67, 56, 0.12) !important;
+          --ch: #353028 !important;
+          --mu: #6E6557 !important;
+          --lb: #4A4338 !important;
+          --hv: rgba(53, 48, 40, 0.06) !important;
+          --ct: rgba(53, 48, 40, 0.05) !important;
+          --mn: rgba(252, 248, 236, 0.98) !important;
+          --sl: rgba(92, 123, 34, 0.14) !important;
+          --rt: rgba(74, 67, 56, 0.18) !important;
+          --pulse-scheme: light !important;
+          --pulse-page: #F7F1E1 !important;
+          --pulse-background: #FCF8EC !important;
+          --pulse-card: #FCF8EC !important;
+          --pulse-card-end: #F4EDDA !important;
+          --pulse-foreground: #353028 !important;
+          --pulse-chip: #353028 !important;
+          --pulse-muted: #6E6557 !important;
+          --pulse-subtle: #6E6557 !important;
+          --pulse-label: #4A4338 !important;
+          --pulse-hover: rgba(53, 48, 40, 0.06) !important;
+          --pulse-hover-text: #28231D !important;
+          --pulse-border: rgba(74, 67, 56, 0.16) !important;
+          --pulse-separator: rgba(74, 67, 56, 0.12) !important;
+          --pulse-track: rgba(53, 48, 40, 0.08) !important;
+          --pulse-control: rgba(53, 48, 40, 0.05) !important;
+          --pulse-menu: rgba(252, 248, 236, 0.98) !important;
+          --pulse-selected: rgba(92, 123, 34, 0.14) !important;
+        }
+        :host(:not(#_)) .card,
+        :host([data-pv-light="1"]:not(#_)) .card,
+        :host(:not(#_)) #context-card,
+        :host([data-pv-light="1"]:not(#_)) #context-card,
+        :host(:not(#_)) #speed-card,
+        :host([data-pv-light="1"]:not(#_)) #speed-card {
+          background: linear-gradient(160deg, rgba(252, 248, 236, 0.98), rgba(244, 237, 218, 0.98)) !important;
+          background-color: #FCF8EC !important;
+          border-color: rgba(74, 67, 56, 0.18) !important;
+          color: #353028 !important;
+          box-shadow: 0 14px 36px rgba(74, 62, 42, 0.16), inset 0 1px 0 rgba(255, 255, 255, 0.72) !important;
+        }
+        :host(:not(#_)) .pv-rail,
+        :host([data-pv-light="1"]:not(#_)) .pv-rail {
+          background: rgba(239, 231, 212, 0.92) !important;
+          border-color: rgba(74, 67, 56, 0.15) !important;
+          color: #6E6557 !important;
+        }
+      `
+      : `
+        :host(:not(#_)), :host([data-pv-light="1"]:not(#_)) {
+          --scm: dark !important;
+          --pg: #141815 !important;
+          --bg: #181D1A !important;
+          --cd: #1E2420 !important;
+          --ce: #171C19 !important;
+          --c: linear-gradient(160deg, rgba(30, 36, 32, 0.98), rgba(20, 24, 21, 0.98)) !important;
+          --b: rgba(155, 196, 77, 0.22) !important;
+          --sp: rgba(255, 255, 255, 0.06) !important;
+          --s: 0 18px 46px rgba(0, 0, 0, 0.65) !important;
+          --sh: rgba(0, 0, 0, 0.45) !important;
+          --f: #E5E8E2 !important;
+          --t: rgba(255, 255, 255, 0.08) !important;
+          --d: rgba(155, 196, 77, 0.14) !important;
+          --ch: #DCE2D8 !important;
+          --mu: #9AA398 !important;
+          --lb: #B8C2B5 !important;
+          --hv: rgba(155, 196, 77, 0.12) !important;
+          --ct: rgba(255, 255, 255, 0.06) !important;
+          --mn: rgba(24, 29, 26, 0.98) !important;
+          --sl: rgba(155, 196, 77, 0.18) !important;
+          --rt: rgba(155, 196, 77, 0.22) !important;
+          --pulse-scheme: dark !important;
+          --pulse-page: #141815 !important;
+          --pulse-background: #181D1A !important;
+          --pulse-card: #1E2420 !important;
+          --pulse-card-end: #171C19 !important;
+          --pulse-foreground: #E5E8E2 !important;
+          --pulse-chip: #DCE2D8 !important;
+          --pulse-muted: #9AA398 !important;
+          --pulse-subtle: #9AA398 !important;
+          --pulse-label: #B8C2B5 !important;
+          --pulse-hover: rgba(155, 196, 77, 0.12) !important;
+          --pulse-hover-text: #F2F6EE !important;
+          --pulse-border: rgba(155, 196, 77, 0.22) !important;
+          --pulse-separator: rgba(155, 196, 77, 0.14) !important;
+          --pulse-track: rgba(255, 255, 255, 0.08) !important;
+          --pulse-control: rgba(255, 255, 255, 0.06) !important;
+          --pulse-menu: rgba(24, 29, 26, 0.98) !important;
+          --pulse-selected: rgba(155, 196, 77, 0.18) !important;
+        }
+        :host(:not(#_)) .card,
+        :host([data-pv-light="1"]:not(#_)) .card,
+        :host(:not(#_)) #context-card,
+        :host([data-pv-light="1"]:not(#_)) #context-card,
+        :host(:not(#_)) #speed-card,
+        :host([data-pv-light="1"]:not(#_)) #speed-card {
+          background: linear-gradient(160deg, rgba(30, 36, 32, 0.98), rgba(20, 24, 21, 0.98)) !important;
+          background-color: #1E2420 !important;
+          border-color: rgba(155, 196, 77, 0.24) !important;
+          color: #E5E8E2 !important;
+          box-shadow: 0 18px 46px rgba(0, 0, 0, 0.65), inset 0 1px 0 rgba(255, 255, 255, 0.06) !important;
+        }
+        :host(:not(#_)) .pv-rail,
+        :host([data-pv-light="1"]:not(#_)) .pv-rail {
+          background: rgba(20, 24, 21, 0.92) !important;
+          border-color: rgba(155, 196, 77, 0.18) !important;
+          color: #9AA398 !important;
+        }
+        :host(:not(#_)) .pv-rail .pv-hd,
+        :host([data-pv-light="1"]:not(#_)) .pv-rail .pv-hd,
+        :host(:not(#_)) .pv-rail .pv-ft,
+        :host([data-pv-light="1"]:not(#_)) .pv-rail .pv-ft {
+          color: #9AA398 !important;
+        }
+      `;
+    let sEl = sr.getElementById('ag-scene-pulse-shadow-fix');
+    if (!sEl) {
+      sEl = document.createElement('style');
+      sEl.id = 'ag-scene-pulse-shadow-fix';
+      sr.appendChild(sEl);
+    }
+    if (sEl.textContent !== css) sEl.textContent = css;
   }
 
   layer.innerHTML = `
@@ -3496,6 +3642,7 @@
     ensureCenterStageCanvas();
     syncCustomIcons();
     syncOverviewPanel(false);
+    syncPulseBarShadowTheme();
     if (dirty) syncUi();
   }
 
@@ -3540,6 +3687,7 @@
       } catch (_) {}
       try { document.getElementById(STAGE_CANVAS_ID)?.remove(); } catch (_) {}
       try { document.getElementById('ag-scene-wp-fallback')?.remove(); } catch (_) {}
+      try { document.getElementById('ag-prism-pulse-bar')?.shadowRoot?.getElementById('ag-scene-pulse-shadow-fix')?.remove(); } catch (_) {}
       try {
         if (adoptedSheet && Array.isArray(document.adoptedStyleSheets)) {
           document.adoptedStyleSheets = document.adoptedStyleSheets.filter((s) => s !== adoptedSheet);
