@@ -940,6 +940,21 @@
           color: #7D5516 !important;
           text-shadow: none !important;
         }
+        html:not(#_):not(#_):not(#_) [data-testid="model-selector-panel"] :is([role="menuitem"], [data-ces-orch-row="1"])[data-ces-model-selected="true"] {
+          background: rgba(92, 123, 34, 0.12) !important;
+          color: #353028 !important;
+          box-shadow: inset 0 0 0 1px rgba(92, 123, 34, 0.28) !important;
+        }
+        html:not(#_):not(#_):not(#_) [data-testid="model-selector-panel"] :is(.agy-overlay-item, [role="menuitem"]) .rounded-full:not(:empty):not([role="switch"]):not([role="switch"] .rounded-full) {
+          background: rgba(92, 123, 34, 0.12) !important;
+          border-color: rgba(92, 123, 34, 0.26) !important;
+          color: #4C6B18 !important;
+        }
+        html:not(#_):not(#_):not(#_) :is(.agy-overlay-item, [role="menuitem"], [role="menuitemcheckbox"], [role="menuitemradio"], [data-testid="slash-command-menu"] [role="option"], .agy-fastpick [role="option"]):not(.ag-scene-pill):is(:hover, [data-highlighted], [data-selected="true"], [aria-selected="true"]) {
+          background: rgba(53, 48, 40, 0.08) !important;
+          color: #353028 !important;
+          box-shadow: inset 0 0 0 1px rgba(74, 67, 56, 0.16) !important;
+        }
         html[data-ag-cs-style] [data-ag-cs-overview-shell="1"],
         html[data-ag-cs-style] [data-ag-cs-overview-shell="1"][data-ag-overview-running="1"],
         html[data-ag-cs-style][data-ag-cs-theme="light"]:not([data-ag-cs-palette="host"]) :not([data-ag-ext-plugin="1"])[data-ag-cs-overview-shell="1"],
@@ -1249,6 +1264,21 @@
           background: #222824 !important;
           border-color: rgba(155, 196, 77, 0.28) !important;
           color: #E5E8E2 !important;
+        }
+        html:not(#_):not(#_):not(#_) [data-testid="model-selector-panel"] :is([role="menuitem"], [data-ces-orch-row="1"])[data-ces-model-selected="true"] {
+          background: rgba(155, 196, 77, 0.16) !important;
+          color: #F2F6EE !important;
+          box-shadow: inset 0 0 0 1px rgba(155, 196, 77, 0.34) !important;
+        }
+        html:not(#_):not(#_):not(#_) [data-testid="model-selector-panel"] :is(.agy-overlay-item, [role="menuitem"]) .rounded-full:not(:empty):not([role="switch"]):not([role="switch"] .rounded-full) {
+          background: rgba(155, 196, 77, 0.16) !important;
+          border-color: rgba(155, 196, 77, 0.34) !important;
+          color: #B8DF6E !important;
+        }
+        html:not(#_):not(#_):not(#_) :is(.agy-overlay-item, [role="menuitem"], [role="menuitemcheckbox"], [role="menuitemradio"], [data-testid="slash-command-menu"] [role="option"], .agy-fastpick [role="option"]):not(.ag-scene-pill):is(:hover, [data-highlighted], [data-selected="true"], [aria-selected="true"]) {
+          background: rgba(155, 196, 77, 0.13) !important;
+          color: #F2F6EE !important;
+          box-shadow: inset 0 0 0 1px rgba(155, 196, 77, 0.22) !important;
         }
         html:not(#_):not(#_) kbd,
         html:not(#_):not(#_) .agy-shortcut-keycap,
